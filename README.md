@@ -1,27 +1,52 @@
-# Portfolio
+# zvdas.com: developer portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.2.6.
+Source for the portfolio site of Judeson Brian Rodriguez, a full-stack developer and former Technical Lead in Bengaluru.
 
-## Development server
+**Live site:** [zvdas.com](https://zvdas.com)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+The site covers my work experience and projects, from early learning projects to production work. For what I'm building now, see my [GitHub profile](https://github.com/zvdas) and the build-in-public log for this site in [JOURNEY.md](JOURNEY.md).
 
-## Code scaffolding
+## Technology
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 13, TypeScript and RxJS
+- Bootstrap 5 and Bootstrap Icons
+- GitHub Actions and GitHub Pages
 
-## Build
+## Run it locally
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Use Node.js 16, because Angular 13 doesn't support newer versions.
 
-## Running unit tests
+```bash
+git clone https://github.com/zvdas/zvdas.github.io.git
+cd zvdas.github.io
+npm ci --legacy-peer-deps
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Then open http://localhost:4200/.
 
-## Running end-to-end tests
+`--legacy-peer-deps` is needed because one dependency declares a newer Angular peer version than the site uses.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Build and deploy
 
-## Further help
+```bash
+npm run build
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The build goes to `docs/`. On every push to `main`, GitHub Actions builds the site and deploys it to GitHub Pages, where it's served at the custom domain zvdas.com. Pull requests are built but not deployed.
+
+## Planned updates
+
+The site is on an older Angular version and uses hash-based URLs (`/#/…`), which hurts search visibility. Planned, in order:
+
+- [ ] Upgrade Angular one major version at a time to the current release
+- [ ] Switch from hash routing to path routing, with redirects for old `#/` links
+- [ ] Prerender every route to static HTML
+- [ ] Unique title, description and canonical URL per page
+- [ ] `robots.txt`, `sitemap.xml` and a real 404 page
+
+## Contact
+
+- Portfolio: [zvdas.com](https://zvdas.com)
+- GitHub: [github.com/zvdas](https://github.com/zvdas)
+- LinkedIn: [linkedin.com/in/zvdas](https://www.linkedin.com/in/zvdas)
